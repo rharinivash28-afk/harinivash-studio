@@ -409,7 +409,10 @@ html.light .stk-ic { background: #fff; border-color: rgba(0,0,0,0.08); box-shado
 .about-story p { color: var(--fg2); font-size: 17px; line-height: 1.9; margin-bottom: 20px; }
 .about-story p:first-child { font-size: 19px; color: var(--fg1); }
 .about-story p:last-child { margin-bottom: 0; }
-.about-facts { display: flex; flex-direction: column; gap: 0; position: sticky; top: 96px; }
+.about-aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 96px; }
+.about-facts { display: flex; flex-direction: column; gap: 0; }
+.about-li { display: flex; flex-direction: column; align-items: center; gap: 12px; overflow-x: auto; overflow-y: hidden; }
+.about-li .fact-k { margin-bottom: 2px; }
 .about-facts .fact { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--h); }
 .about-facts .fact:first-child { padding-top: 0; }
 .fact-k { font-family: var(--font-d); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg3); white-space: nowrap; }
