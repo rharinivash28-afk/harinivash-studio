@@ -21,18 +21,31 @@
     if (nav) nav.classList.toggle("scrolled", y > 24);
     var p = y / maxScroll;
     if (bar) bar.style.width = (p * 100) + "%";
-    root.style.setProperty("--bg-shift", (p * -70).toFixed(1) + "px");
   }
   window.addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener("resize", measure, { passive: true });
   measure(); update();
 
-  // mobile menu
+  // mobile menu (focus + Escape + expanded state for assistive tech)
   var ham = document.getElementById("hamburger");
   var mob = document.getElementById("mob");
   var mobClose = document.getElementById("mobClose");
-  if (ham && mob) ham.addEventListener("click", function(){ mob.classList.add("open"); });
-  if (mobClose && mob) mobClose.addEventListener("click", function(){ mob.classList.remove("open"); });
+  function closeMenu(){
+    if (!mob) return;
+    mob.classList.remove("open");
+    if (ham){ ham.setAttribute("aria-expanded", "false"); ham.focus(); }
+  }
+  if (ham && mob){
+    ham.setAttribute("aria-expanded", "false");
+    ham.setAttribute("aria-controls", "mob");
+    ham.addEventListener("click", function(){
+      mob.classList.add("open");
+      ham.setAttribute("aria-expanded", "true");
+      if (mobClose) mobClose.focus();
+    });
+  }
+  if (mobClose && mob) mobClose.addEventListener("click", closeMenu);
+  if (mob) document.addEventListener("keydown", function(e){ if (e.key === "Escape" && mob.classList.contains("open")) closeMenu(); });
 
   // nav "More" dropdown
   var dd = document.getElementById("navDd"), ddBtn = document.getElementById("navDdBtn");
