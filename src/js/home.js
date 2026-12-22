@@ -70,7 +70,11 @@ function setRunning(on) {
 
 /** Start a run from the beginning, by the clock. `where` is "hero" (the camera follows the ball) or a step number. */
 async function play(run, where = "hero") {
-  if (!M) { wanted = [run, where]; pushBtn.setAttribute("aria-busy", "true"); return start(); }
+  if (!M) {
+    wanted = [run, where]; pushBtn.setAttribute("aria-busy", "true");
+    say("Starting the machine..."); const r = pushBtn.getBoundingClientRect(); talk.style.transform = `translate(${Math.round(r.left)}px, ${Math.round(r.top - 64)}px)`;
+    return start();
+  }
   S.mode = "play"; S.run = run; S.t = 0; S.t0 = performance.now(); S.ctx = where; S.line = -1; S.playS = zone().s;
   showResult(null);
   if (where === "hero") { setRunning(true); heroTitle.classList.remove("squash"); void heroTitle.offsetWidth; heroTitle.classList.add("squash"); }
@@ -195,6 +199,7 @@ function frame(now) {
     } else { S.mode = "idle"; S.t = 0; S.run = "good"; }
   }
   S.lastS = z.s;
+  stage.classList.toggle("steps", inSteps);
   let moving = false;
   if (S.mode === "play") {
     const prevT = S.t;
@@ -268,24 +273,33 @@ function start() {
     if (wanted) { const [r, w] = wanted; wanted = null; pushBtn.removeAttribute("aria-busy"); play(r, w); }
     kick();
     return M;
-  })().catch((e) => { console.warn("3D machine did not start:", e); noMotion(); return null; });
+  })().catch((e) => {
+    console.warn("3D machine did not start:", e); noMotion(); say("");
+    if (wanted) { wanted = null; closer.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth" }); }
+    return null;
+  });
   return loading;
 }
 
 // without the 3D the buttons still lead somewhere useful: to the steps, each with its picture
 function noMotion() {
   still3d = true;
+  pushBtn.removeAttribute("role"); // it is a plain link to the steps now
   pushBtn.removeAttribute("aria-busy");
-  pushBtn.addEventListener("click", () => closer.scrollIntoView({ behavior: reduced.matches ? "auto" : "smooth" }), { once: false });
   for (const b of stage.querySelectorAll("[data-bad]")) b.hidden = true;
   soundBtn.hidden = true;
-  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) still(+e.target.dataset.ch); }, { rootMargin: "-45% 0px -45% 0px" });
+}
+// until the 3D is up (and for good without it), the picture behind the steps follows the step on screen
+{
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting && !M) still(e.target.dataset.ch === undefined ? -1 : +e.target.dataset.ch); }, { rootMargin: "-45% 0px -45% 0px" });
   chapters.forEach((c) => io.observe(c));
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) still(-1); }, { rootMargin: "-45% 0px -45% 0px" }).observe(stage.querySelector(".hero"));
+  io.observe(stage.querySelector(".hero"));
 }
 
 let still3d = false; // set when the 3D cannot run: the push button then leads to the steps instead
-pushBtn.addEventListener("click", () => { if (!still3d) play("good", "hero"); });
+// without JavaScript the push button is a link to the steps; with it, it starts the run
+pushBtn.setAttribute("role", "button");
+pushBtn.addEventListener("click", (e) => { if (!still3d) { e.preventDefault(); play("good", "hero"); } });
 skipBtn.addEventListener("click", () => { if (S.mode === "play") { S.t0 = performance.now() - (M.runs[S.run].end + 1.5) * 1000; kick(); } });
 for (const b of stage.querySelectorAll("[data-bad]")) b.addEventListener("click", () => {
   const ch = b.closest(".chapter");
@@ -293,10 +307,8 @@ for (const b of stage.querySelectorAll("[data-bad]")) b.addEventListener("click"
   play(run, ch ? +ch.dataset.ch : "hero");
 });
 pin.querySelector("[data-again]").addEventListener("click", () => play("good", "hero"));
-let soundOn = false;
-try { soundOn = localStorage.getItem("sound") === "on"; } catch {}
-const setSound = (v) => { soundOn = v; soundBtn.setAttribute("aria-pressed", String(v)); soundBtn.textContent = v ? "Sound on" : "Sound off"; try { localStorage.setItem("sound", v ? "on" : "off"); } catch {} };
-setSound(false); // a page may not start sound by itself; the first click turns it on if it was on last time
+let soundOn = false; // off on every visit, until the visitor turns it on
+const setSound = (v) => { soundOn = v; soundBtn.setAttribute("aria-pressed", String(v)); soundBtn.textContent = v ? "Sound on" : "Sound off"; };
 soundBtn.addEventListener("click", () => { setSound(!soundOn); sound.enable(soundOn); });
 
 addEventListener("scroll", () => { if (M) kick(); else if (scrollY > 40) start(); }, { passive: true });

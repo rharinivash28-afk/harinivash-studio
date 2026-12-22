@@ -80,10 +80,10 @@ export default {
       ${fit(["Give your", "busywork", "to a machine."], { id: "hero-title", narrow: 70 })}
       <p class="hero-p">I'm Harinivash Ramesh. I build automations that do a small team's repeat work, and websites that bring in its customers. Push the red button to watch one run.</p>
       <div class="keys">
-        <button class="push" type="button" data-push aria-describedby="push-help"><span class="push-cap">Push</span></button>
+        <a class="push" href="#closer" data-push aria-describedby="push-help"><span class="push-cap">Push</span></a>
         ${bookKey()}
       </div>
-      <p class="vh" id="push-help">Plays a ten-second animation of an automation at work.</p>
+      <p hidden id="push-help">Plays a ten-second animation of an automation at work.</p>
       <p class="prices-line">Automations from $499. Websites from $399. <a href="/pricing">See prices</a></p>
     </div>
   </div>
