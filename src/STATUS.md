@@ -21,10 +21,11 @@ Branch `machine`, worktree `D:\.cache\studio-machine`. Nothing here is live unti
   About, Contact (FormSubmit, same as before), Privacy, 404, Blog + 5 posts (text unchanged), How this site was made.
 - Invented claims removed: hours saved, founder counts, client cards, "clients across IN/US/EU", "Most popular".
 
-## Still to do
-- QA: phones, widths script, reduced motion, JavaScript off, keyboard, speed, contact form with a blocked request.
-- Preview push of `machine`, then ask the owner once before `main`.
-- After launch: CLAUDE.md, AGENTS.md, memory notes.
+## Live
+- 2026-12-22: QA done (16 widths, phones, reduced motion, JavaScript off, keyboard, contact form with blocked requests,
+  frame rate 60 fps on this laptop), preview checked, then `main` fast-forwarded to `machine` with the owner's yes.
+  To undo: `git revert` the three commits after `bbae5dd` on `main`.
+- Still open: a real Android phone check; the simulated slow phone gave 1.7 to 3.3 s to main content (noisy runs).
 
 ## Needs the owner
 - A daylight photo for About (the page works without one).
