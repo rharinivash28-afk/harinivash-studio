@@ -117,7 +117,6 @@ await writeFile(path.join(root, "_headers"), `# Cloudflare Pages headers (writte
   Cache-Control: public, max-age=31536000, immutable
 /assets/machine/m.bin.gz
   Content-Type: application/octet-stream
-  Cache-Control: public, max-age=31536000, immutable
 
 /assets/stills/*
   Cache-Control: public, max-age=604800
