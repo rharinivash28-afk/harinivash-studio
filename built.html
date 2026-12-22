@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this site was made | Harinivash Studio</title>
+<meta name="description" content="The parts behind the machine on the home page: a Blender model written in Python, a precomputed run, baked light, three.js, and the real file sizes.">
+<link rel="canonical" href="https://harinivash.studio/built">
+<meta name="theme-color" content="#F2B705">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Harinivash Studio">
+<meta property="og:title" content="How this site was made | Harinivash Studio">
+<meta property="og:description" content="The parts behind the machine on the home page: a Blender model written in Python, a precomputed run, baked light, three.js, and the real file sizes.">
+<meta property="og:url" content="https://harinivash.studio/built">
+<meta property="og:image" content="https://harinivash.studio/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Harinivash_R">
+<link rel="icon" href="/assets/icons/ball.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/ball-180.png">
+<link rel="preload" href="/assets/fonts/anybody-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/atkinson-next-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/build/style-5KQTE7XS.css">
+
+<script>document.documentElement.classList.add("js")</script>
+
+</head>
+<body class="">
+<header class="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <a class="mark" href="/" aria-label="Harinivash Studio, home"><svg class="ball" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="#D62828" stroke="#111" stroke-width="2.4"/><circle cx="7.2" cy="7" r="2" fill="#fff" opacity=".55"/></svg><span>Harinivash<b> Studio</b></span></a>
+  <nav class="nav" aria-label="Main"><a href="/work">Work</a><a href="/pricing">Pricing</a><a href="/methodology">How I work</a><a href="/stack">Stack</a><a href="/about">About</a><a href="/blog/">Blog</a></nav>
+  <details class="menu"><summary aria-label="Menu"><span>Menu</span></summary><nav aria-label="Main, small screens"><a href="/work">Work</a><a href="/pricing">Pricing</a><a href="/methodology">How I work</a><a href="/stack">Stack</a><a href="/about">About</a><a href="/blog/">Blog</a><a href="/contact">Contact</a></nav></details>
+  <a class="key key-s top-book" href="https://cal.com/harinivash-r-du3qxx/discovery" target="_blank" rel="noopener"><span class="key-cap">Book a call</span></a>
+</header>
+<main id="main">
+
+<section class="opener wrap">
+  <h1 class="fit" style="--em:6.4257" aria-label="How this page was made."><span class="fit-in" aria-hidden="true"><span class="fit-l" style="--w:79.98%;--d:0">How this page</span><span class="fit-l" style="--w:105.90%;--d:1">was made.</span></span></h1>
+  <p class="lead">The machine on the home page is a real 3D model that runs in your browser. Here are its parts, with the sizes measured when the site was built.</p>
+</section>
+<section class="wrap nums" aria-label="Measured sizes">
+  <div class="card"><b>80,579</b>triangles in the machine</div>
+  <div class="card"><b>23</b>moving parts, counting the ball</div>
+  <div class="card"><b>10.8 s</b>one run, stored as 648 moments</div>
+  <div class="card"><b>707 KB</b>for all the 3D, downloaded after the page is up</div>
+</section>
+<section class="wrap two" style="margin-top:22px" aria-label="The parts">
+  <div class="stack-gap">
+    <div class="card"><h3>A model written as code</h3><p>Nothing was drawn by hand. A Python script builds the machine in Blender 4.5: every rail, post, lever and domino is a line of code, so changing the track means changing a number and building it again.</p></div>
+    <div class="card"><h3>A run worked out in advance</h3><p>The ball's path, the funnel, the trapdoor, the lever, the press and the dominoes were calculated once and saved as a timeline, sixty moments a second. Your browser plays that timeline back. Pushing the button plays it by the clock, scrolling plays it by position, so both always show the same run. The good run and the bad one are stored side by side.</p></div>
+    <div class="card"><h3>Light calculated once, sun drawn live</h3><p>The soft light from the sky, and the light bouncing between yellow surfaces, were calculated in Blender's Cycles renderer and saved in one picture (221 KB, or 80 KB on phones). The sun and its shadows are drawn live, so the moving parts cast shadows as they move.</p></div>
+  </div>
+  <div class="stack-gap">
+    <div class="card"><h3>The page itself</h3><p>Plain HTML, CSS and JavaScript, put together by a small build script. <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> draws the machine. The page shows text and a picture first and starts the 3D after; with reduced motion turned on, or without WebGL, you get pictures of each step instead.</p></div>
+    <div class="card"><h3>Type</h3><p>Headlines are set in Anybody. Each line of a headline gets its own setting on the font's width axis, so every line runs to the same width. Text is set in Atkinson Hyperlegible Next, made to be easy to read. Both are free under the SIL Open Font License.</p></div>
+    <div class="card"><h3>What you download</h3>
+      <dl class="facts">
+        <dt>Styles</dt><dd>5 KB zipped</dd>
+        <dt>Page scripts</dt><dd>7 KB zipped</dd>
+        <dt>Fonts</dt><dd>93 KB</dd>
+        <dt>three.js and the machine</dt><dd>192 KB zipped, home page only</dd>
+        <dt>Model and run</dt><dd>293 KB</dd>
+        <dt>Light picture</dt><dd>221 KB</dd>
+      </dl>
+    </div>
+    <div class="card"><h3>What it copies</h3><p>The five stations follow a real n8n workflow I built: a website form, an email check, Google Sheets and Notion, a Telegram alert and a Gmail reply. You can <a href="/work">run it on the Work page</a>.</p></div>
+  </div>
+</section>
+<section class="sect" aria-labelledby="b-last">
+  <div class="wrap">
+    <h2 id="b-last">Want a page that does something?</h2>
+    <p class="lead">Websites start at $399. Tell me what yours should do.</p>
+    <div class="keys"><a class="key key-red" href="https://cal.com/harinivash-r-du3qxx/discovery" target="_blank" rel="noopener"><span class="key-cap">Book a 15-minute call</span></a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-big">Got a job you do every week that a machine could do?</p>
+    <p class="foot-mail">Write to <a href="mailto:rharinivash28@gmail.com">rharinivash28@gmail.com</a> or <a href="https://cal.com/harinivash-r-du3qxx/discovery" target="_blank" rel="noopener">book 15 minutes</a>. I reply within a day.</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="/">Home</a><a href="/work">Work</a><a href="/pricing">Pricing</a><a href="/methodology">How I work</a><a href="/stack">Stack</a><a href="/about">About</a><a href="/blog/">Blog</a><a href="/contact">Contact</a><a href="/built">How this site was built</a><a href="/privacy-policy">Privacy &amp; terms</a>
+    </nav>
+    <p class="foot-social"><a href="https://linkedin.com/in/harinivashr" target="_blank" rel="noopener me">LinkedIn</a><a href="https://github.com/rharinivash28-afk" target="_blank" rel="noopener me">GitHub</a><a href="https://x.com/Harinivash_R" target="_blank" rel="noopener me">X</a><a href="https://instagram.com/harinivash_consultant" target="_blank" rel="noopener me">Instagram</a><a href="https://reddit.com/user/Harinivash_R" target="_blank" rel="noopener me">Reddit</a><a href="https://facebook.com/profile.php?id=61591566150119" target="_blank" rel="noopener me">Facebook</a></p>
+    <p class="foot-small">Harinivash Ramesh, working from India for teams anywhere. © 2026 Harinivash Studio.</p>
+  </div>
+</footer>
+<script type="module" src="/assets/build/site-AII4KXL3.js"></script>
+</body>
+</html>

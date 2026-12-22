@@ -20,3 +20,6 @@ __pycache__/
 
 # Editor/project config (not part of the site)
 .claude/
+
+# build tools (installed with npm in src/)
+src/node_modules/

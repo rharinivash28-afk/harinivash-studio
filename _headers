@@ -1,23 +1,29 @@
-# Cloudflare Pages headers
-# Truly static, content-addressed files → cache forever
-/assets/icons/*
-  Cache-Control: public, max-age=31536000, immutable
+# Cloudflare Pages headers (written by src/build.mjs)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+# file names carry a fingerprint, so they can be kept for a year
+/assets/build/*
+  Cache-Control: public, max-age=31536000, immutable
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-/assets/blog/*
+# the machine is asked for with ?v=<fingerprint>
+/assets/machine/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/machine/m.bin.gz
+  Content-Type: application/octet-stream
   Cache-Control: public, max-age=31536000, immutable
 
-/assets/og-image.png
-  Cache-Control: public, max-age=2592000
+/assets/stills/*
+  Cache-Control: public, max-age=604800
+/assets/shots/*
+  Cache-Control: public, max-age=604800
+/assets/og/*
+  Cache-Control: public, max-age=604800
 
-# Code that changes between deploys → revalidate (versioned via ?v= query too)
-/assets/site.css
-  Cache-Control: public, max-age=600, must-revalidate
-
-/assets/site.js
-  Cache-Control: public, max-age=600, must-revalidate
-
-/assets/settings.js
-  Cache-Control: public, max-age=600, must-revalidate
+# the source folder is for building, not for visitors
+/src/*
+  X-Robots-Tag: noindex
